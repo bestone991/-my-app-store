@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,96 +8,88 @@
 <title>My App Store</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fc;color:#172033}
-header{background:#152d68;color:white;padding:25px 6%}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5ff;color:#172554}
+header{background:linear-gradient(135deg,#0759d6,#19a5ff);color:white;padding:30px 18px;text-align:center}
 header h1{margin:0;font-size:30px}
-header p{color:#d5e1ff}
-main{max-width:1100px;margin:auto;padding:25px 18px}
-.search{width:100%;padding:16px;border:1px solid #ddd;border-radius:12px;font-size:16px}
-h2{margin-top:30px}
-.categories{display:flex;gap:10px;flex-wrap:wrap}
-.categories button{border:0;padding:11px 18px;border-radius:20px;background:#e5ebfa;color:#173575}
-.categories button.active{background:#2457d6;color:white}
+header p{margin:10px 0 20px}
+.search{width:100%;max-width:500px;padding:14px;border:0;border-radius:25px;font-size:16px}
+main{max-width:1000px;margin:auto;padding:22px}
+h2{color:#123c83}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.categories button{border:0;background:#dceaff;color:#0759d6;padding:11px 17px;border-radius:22px;font-weight:bold}
+.categories button.active{background:#0759d6;color:white}
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.app{background:white;padding:22px;border-radius:16px;box-shadow:0 3px 15px #152d6810}
-.app .emoji{font-size:45px}
-.app h3{margin-bottom:7px}
-.app p{color:#68738a;line-height:1.5}
-.app button{background:#2457d6;color:white;border:0;padding:12px 20px;border-radius:9px;cursor:pointer}
-footer{text-align:center;padding:30px;color:#778099}
+.app{background:white;border-radius:18px;padding:20px;box-shadow:0 5px 18px #163c7a15}
+.app .emoji{font-size:42px}
+.app h3{margin:12px 0 7px}
+.app p{color:#64748b;min-height:38px}
+.app a{display:block;text-align:center;background:#0875e8;color:white;text-decoration:none;padding:12px;border-radius:10px;font-weight:bold}
+footer{text-align:center;padding:25px;color:#64748b}
 </style>
 </head>
 <body>
 <header>
 <h1>📱 My App Store</h1>
 <p>Discover amazing Android apps</p>
-</header>
-
-<main>
 <input class="search" id="search" placeholder="🔍 Search apps..." oninput="filterApps()">
-
+</header>
+<main>
 <h2>App Categories</h2>
 <div class="categories">
-<button class="active" onclick="choose('All',this)">All</button>
-<button onclick="choose('Games',this)">Games</button>
-<button onclick="choose('Education',this)">Education</button>
-<button onclick="choose('Tools',this)">Tools</button>
-<button onclick="choose('Music',this)">Music</button>
+<button class="active" onclick="chooseCategory('All',this)">All</button>
+<button onclick="chooseCategory('Games',this)">Games</button>
+<button onclick="chooseCategory('Education',this)">Education</button>
+<button onclick="chooseCategory('Tools',this)">Tools</button>
+<button onclick="chooseCategory('Music',this)">Music</button>
 </div>
-
-<h2>Popular Apps ⭐</h2>
-<div class="apps" id="apps">
-
+<h2>⭐ Popular Apps</h2>
+<div class="apps">
 <div class="app" data-category="Games">
 <div class="emoji">🎮</div>
 <h3>Game Zone</h3>
 <p>Discover fun mobile games.</p>
-<button onclick="alert('Download coming soon!')">Coming Soon</button>
+<a href="#" onclick="comingSoon(event)">Coming Soon</a>
 </div>
-
 <div class="app" data-category="Education">
 <div class="emoji">📚</div>
 <h3>Learn English</h3>
 <p>Improve your English skills.</p>
-<button onclick="alert('Download coming soon!')">Coming Soon</button>
+<a href="#" onclick="comingSoon(event)">Coming Soon</a>
 </div>
-
 <div class="app" data-category="Tools">
 <div class="emoji">🛠️</div>
 <h3>Smart Tools</h3>
 <p>Useful tools for everyday tasks.</p>
-<button onclick="alert('Download coming soon!')">Coming Soon</button>
+<a href="#" onclick="comingSoon(event)">Coming Soon</a>
 </div>
-
 <div class="app" data-category="Music">
 <div class="emoji">🎵</div>
 <h3>Music World</h3>
 <p>Explore your music experience.</p>
-<button onclick="alert('Download coming soon!')">Coming Soon</button>
+<a href="#" onclick="comingSoon(event)">Coming Soon</a>
 </div>
-
 </div>
 </main>
-
-<footer>
-<p>© 2026 My App Store. All rights reserved.</p>
-</footer>
-
+<footer>© 2026 My App Store. All rights reserved.</footer>
 <script>
-let category='All';
-function choose(value,button){
-category=value;
+let selectedCategory='All';
+function chooseCategory(category,button){
+selectedCategory=category;
 document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
 button.classList.add('active');
 filterApps();
 }
 function filterApps(){
-let search=document.getElementById('search').value.toLowerCase();
+let query=document.getElementById('search').value.toLowerCase();
 document.querySelectorAll('.app').forEach(app=>{
-let match=app.innerText.toLowerCase().includes(search);
-let cat=category==='All'||app.dataset.category===category;
-app.style.display=match&&cat?'block':'none';
+let matchesCategory=selectedCategory==='All'||app.dataset.category===selectedCategory;
+let matchesSearch=app.innerText.toLowerCase().includes(query);
+app.style.display=matchesCategory&&matchesSearch?'block':'none';
 });
+}
+function comingSoon(event){
+event.preventDefault();
+alert('Download link coming soon!');
 }
 </script>
 </body>

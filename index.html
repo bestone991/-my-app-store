@@ -60,14 +60,22 @@ footer{text-align:center;padding:25px;color:#64748b}
 <div class="emoji">🛠️</div>
 <h3>Smart Tools</h3>
 <p>Useful tools for everyday tasks.</p>
-<a href="#" onclick="comingSoon(event)">Coming Soon</a>
-</div>
-<div class="app" data-category="Music">
-<div class="emoji">🎵</div>
-<h3>Music World</h3>
-<p>Explore your music experience.</p>
+<a href="#" onclick="comingSoon(event)">
+
+<div class="app" data-category="Tools">
+<div class="emoji">📝</div>
+<h3>Notepad</h3>
+<p>Write and save your notes easily.</p>
 <a href="https://github.com/bestone991/my-app-store/raw/refs/heads/main/app-debug.apk" download>
-  📥 Download APK
+📥 Download APK
+</a>
+</div>
+</div>
+</main>
+<footer>© 2026 My App Store. All rights reserved.</footer>
+</body>
+</html>
+
 </a>
 </div>
 </main>
@@ -82,7 +90,7 @@ filterApps();
 }
 function filterApps(){
 let query=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.app').forEach(app=>{
+document.querySelectorAll('.app').forEacpp=>{
 let matchesCategory=selectedCategory==='All'||app.dataset.category===selectedCategory;
 let matchesSearch=app.innerText.toLowerCase().includes(query);
 app.style.display=matchesCategory&&matchesSearch?'block':'none';

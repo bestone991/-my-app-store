@@ -1,105 +1,313 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My App Store</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5ff;color:#172554}
-header{background:linear-gradient(135deg,#0759d6,#19a5ff);color:white;padding:30px 18px;text-align:center}
-header h1{margin:0;font-size:30px}
-header p{margin:10px 0 20px}
-.search{width:100%;max-width:500px;padding:14px;border:0;border-radius:25px;font-size:16px}
-main{max-width:1000px;margin:auto;padding:22px}
-h2{color:#123c83}
-.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
-.categories button{border:0;background:#dceaff;color:#0759d6;padding:11px 17px;border-radius:22px;font-weight:bold}
-.categories button.active{background:#0759d6;color:white}
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.app{background:white;border-radius:18px;padding:20px;box-shadow:0 5px 18px #163c7a15}
-.app .emoji{font-size:42px}
-.app h3{margin:12px 0 7px}
-.app p{color:#64748b;min-height:38px}
-.app a{display:block;text-align:center;background:#0875e8;color:white;text-decoration:none;padding:12px;border-radius:10px;font-weight:bold}
-footer{text-align:center;padding:25px;color:#64748b}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My App Store</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6fc;
+      color: #172554;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0755d9, #2878f0);
+      color: white;
+      text-align: center;
+      padding: 35px 15px;
+    }
+
+    header h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #e5edff;
+    }
+
+    .search-area {
+      max-width: 600px;
+      margin: 22px auto;
+      padding: 0 15px;
+    }
+
+    #search {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #d5def0;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .categories {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 15px 25px;
+    }
+
+    .categories button {
+      border: none;
+      background: white;
+      color: #17418b;
+      padding: 11px 17px;
+      border-radius: 22px;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #00000012;
+    }
+
+    .categories button.active {
+      background: #1764df;
+      color: white;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 10px 18px 35px;
+    }
+
+    .apps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .app {
+      background: white;
+      padding: 24px 18px;
+      text-align: center;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px #0000000d;
+    }
+
+    .emoji {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .app h3 {
+      margin-bottom: 9px;
+      color: #123a80;
+    }
+
+    .app p {
+      color: #64748b;
+      margin-bottom: 17px;
+      line-height: 1.5;
+    }
+
+    .app a,
+    .app button {
+      display: inline-block;
+      background: #1764df;
+      color: white;
+      border: none;
+      text-decoration: none;
+      padding: 11px 17px;
+      border-radius: 9px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .app a:hover,
+    .app button:hover {
+      background: #084bb5;
+    }
+
+    #emptyMessage {
+      display: none;
+      text-align: center;
+      color: #64748b;
+      padding: 35px 10px;
+      font-size: 17px;
+    }
+
+    footer {
+      background: #102b59;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 20px;
+    }
+  </style>
 </head>
+
 <body>
-<header>
-<h1>📱 My App Store</h1>
-<p>Discover amazing Android apps</p>
-<input class="search" id="search" placeholder="🔍 Search apps..." oninput="filterApps()">
-</header>
-<main>
-<h2>App Categories</h2>
-<div class="categories">
-<button class="active" onclick="chooseCategory('All',this)">All</button>
-<button onclick="chooseCategory('Games',this)">Games</button>
-<button onclick="chooseCategory('Education',this)">Education</button>
-<button onclick="chooseCategory('Tools',this)">Tools</button>
-<button onclick="chooseCategory('Music',this)">Music</button>
-</div>
-<h2>⭐ Popular Apps</h2>
-<div class="apps">
-<div class="app" data-category="Games">
-<div class="emoji">🎮</div>
-<h3>Game Zone</h3>
-<p>Discover fun mobile games.</p>
-<a href="#" onclick="comingSoon(event)">Coming Soon</a>
-</div>
-<div class="app" data-category="Education">
-<div class="emoji">📚</div>
-<h3>Learn English</h3>
-<p>Improve your English skills.</p>
-<a href="#" onclick="comingSoon(event)">Coming Soon</a>
-</div>
-<div class="app" data-category="Tools">
-<div class="emoji">🛠️</div>
-<h3>Smart Tools</h3>
-<p>Useful tools for everyday tasks.</p>
-<a href="#" onclick="comingSoon(event)">
 
-<div class="app" data-category="Tools">
-<div class="emoji">📝</div>
-<h3>Notepad</h3>
-<p>Write and save your notes easily.</p>
-<a href="https://github.com/bestone991/my-app-store/raw/refs/heads/main/app-debug.apk" download>
-📥 Download APK
-</a>
-</div>
-</div>
-</main>
-<footer>© 2026 My App Store. All rights reserved.</footer>
+  <header>
+    <h1>📱 My App Store</h1>
+    <p>Discover and download useful apps</p>
+  </header>
+
+  <div class="search-area">
+    <input
+      type="search"
+      id="search"
+      placeholder="🔍 Search apps..."
+      aria-label="Search apps"
+    >
+  </div>
+
+  <nav class="categories" aria-label="App categories">
+    <button class="active" data-category="All">All</button>
+    <button data-category="Games">🎮 Games</button>
+    <button data-category="Education">📚 Education</button>
+    <button data-category="Tools">🛠️ Tools</button>
+    <button data-category="Music">🎵 Music</button>
+  </nav>
+
+  <main>
+    <div class="apps" id="apps">
+
+      <div class="app" data-category="Games">
+        <div class="emoji">🎮</div>
+        <h3>Game Zone</h3>
+        <p>Discover fun games and enjoy playing.</p>
+        <button type="button" class="coming-soon">
+          Coming Soon
+        </button>
+      </div>
+
+      <div class="app" data-category="Education">
+        <div class="emoji">📚</div>
+        <h3>Learn English</h3>
+        <p>Improve your English learning every day.</p>
+        <button type="button" class="coming-soon">
+          Coming Soon
+        </button>
+      </div>
+
+      <div class="app" data-category="Tools">
+        <div class="emoji">🛠️</div>
+        <h3>Smart Tools</h3>
+        <p>Useful tools for your everyday activities.</p>
+        <button type="button" class="coming-soon">
+          Coming Soon
+        </button>
+      </div>
+
+      <div class="app" data-category="Tools">
+        <div class="emoji">📝</div>
+        <h3>Notepad</h3>
+        <p>Write and save your notes easily.</p>
+        <a
+          href="https://github.com/bestone991/-my-app-store/raw/refs/heads/main/app-debug.apk"
+          download
+        >
+          📥 Download APK
+        </a>
+      </div>
+
+      <div class="app" data-category="Music">
+        <div class="emoji">🎵</div>
+        <h3>Music World</h3>
+        <p>Music app coming soon.</p>
+        <button type="button" class="coming-soon">
+          Coming Soon
+        </button>
+      </div>
+
+    </div>
+
+    <div id="emptyMessage">
+      No apps found in this category.
+    </div>
+  </main>
+
+  <footer>
+    © 2026 My App Store. All rights reserved.
+  </footer>
+
+  <script>
+    const categoryButtons =
+      document.querySelectorAll(".categories button");
+
+    const apps =
+      document.querySelectorAll(".app");
+
+    const searchInput =
+      document.getElementById("search");
+
+    const emptyMessage =
+      document.getElementById("emptyMessage");
+
+    let selectedCategory = "All";
+
+    function filterApps() {
+      const searchText =
+        searchInput.value.trim().toLowerCase();
+
+      let visibleCount = 0;
+
+      apps.forEach(function(app) {
+        const category = app.dataset.category;
+
+        const text =
+          app.innerText.toLowerCase();
+
+        const matchesCategory =
+          selectedCategory === "All" ||
+          category === selectedCategory;
+
+        const matchesSearch =
+          text.includes(searchText);
+
+        if (matchesCategory && matchesSearch) {
+          app.style.display = "";
+          visibleCount++;
+        } else {
+          app.style.display = "none";
+        }
+      });
+
+      emptyMessage.style.display =
+        visibleCount === 0 ? "block" : "none";
+    }
+
+    categoryButtons.forEach(function(button) {
+      button.addEventListener("click", function() {
+        categoryButtons.forEach(function(btn) {
+          btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        selectedCategory =
+          button.dataset.category;
+
+        filterApps();
+      });
+    });
+
+    searchInput.addEventListener(
+      "input",
+      filterApps
+    );
+
+    document.querySelectorAll(".coming-soon")
+      .forEach(function(button) {
+        button.addEventListener("click", function() {
+          alert("This app is coming soon!");
+        });
+      });
+
+    filterApps();
+  </script>
+
 </body>
 </html>
 
-</a>
-</div>
-</main>
-<footer>© 2026 My App Store. All rights reserved.</footer>
-<script>
-let selectedCategory='All';
-function chooseCategory(category,button){
-selectedCategory=category;
-document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
-filterApps();
-}
-function filterApps(){
-let query=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.app').forEacpp=>{
-let matchesCategory=selectedCategory==='All'||app.dataset.category===selectedCategory;
-let matchesSearch=app.innerText.toLowerCase().includes(query);
-app.style.display=matchesCategory&&matchesSearch?'block':'none';
-});
-}
-function comingSoon(event){
-event.preventDefault();
-alert('Download link coming soon!');
-}
-</script>
-</body>
-</html>
